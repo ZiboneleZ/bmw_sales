@@ -39,7 +39,18 @@ def revenue_per_country(df):
     plt.savefig('outputs/revenue_per_country.png')
     print('Revenue Per Country (PNG) file saved successfully.')
 
+def sales_by_year(df):
+    plt.figure(figsize=(12.5, 6.5))
+    revenue_per_year = df.groupby('year')['price_usd'].sum().sort_values(ascending=False).reset_index()
+    sns.lineplot(revenue_per_year, x='year', y='price_usd', marker='o', color='green')
+    plt.title('Revenue Per Year')
+    plt.xlabel('Years')
+    plt.ylabel('Revenue ($)')
+    plt.savefig('outputs/revenue_per_year.png')
+    print('Revenue Per Year (PNG) file saved successfully.')
+
 units_sold_per_model(df)
 revenue_per_model(df)
 units_sold_per_engine(df)
 revenue_per_country(df)
+sales_by_year(df)
